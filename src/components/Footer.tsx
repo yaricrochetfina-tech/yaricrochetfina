@@ -1,9 +1,16 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Facebook, Instagram, Heart } from 'lucide-react';
+import { ChevronDown, Facebook, Instagram } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useSectionNavigation } from '@/hooks/useSectionNavigation';
 import { CONTACT_EMAIL } from '@/lib/store';
 import { BrandMark } from '@/components/BrandMark';
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from '@/components/ui/collapsible';
+import { cn } from '@/lib/utils';
 
 const SOCIAL_LINKS = [
   { key: 'facebook', href: 'https://facebook.com/yaricrochetfina', icon: <Facebook className="h-5 w-5" aria-hidden="true" /> },
@@ -12,9 +19,15 @@ const SOCIAL_LINKS = [
   { key: 'etsy', href: 'https://etsy.com/shop/yaricrochetfina', icon: <span className="text-sm font-bold" aria-hidden="true">E</span> },
 ] as const;
 
+const OTHER_PROJECTS = [
+  { name: 'PlongeurGuide', href: 'https://plongeurguide.apps.grok.bot/' },
+  { name: 'QUEBANA', href: 'https://quebana.vercel.app' },
+] as const;
+
 export const Footer = () => {
   const { t } = useTranslation();
   const goToSection = useSectionNavigation();
+  const [projectsOpen, setProjectsOpen] = useState(false);
 
   return (
     <footer className="bg-secondary text-secondary-foreground">
@@ -119,10 +132,44 @@ export const Footer = () => {
               © {new Date().getFullYear()} {t('header.brandName')}. {t('footer.rights')}
             </div>
 
-            <div className="flex items-center space-x-2 text-sm text-secondary-foreground/70">
-              <span>{t('footer.madeWith')}</span>
-              <Heart className="h-4 w-4 text-red-400 fill-red-400" aria-hidden="true" />
-              <span>{t('footer.by')}</span>
+            <div className="flex w-full flex-col items-center gap-2 md:w-auto md:items-end">
+              <a
+                href="https://iranplata.art"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm text-secondary-foreground/70 transition-colors duration-300 hover:text-primary"
+              >
+                {t('footer.developedBy')}
+              </a>
+
+              <Collapsible open={projectsOpen} onOpenChange={setProjectsOpen} className="w-full md:w-auto">
+                <CollapsibleTrigger
+                  type="button"
+                  className="inline-flex items-center gap-1 text-xs text-secondary-foreground/55 transition-colors duration-300 hover:text-primary"
+                >
+                  {t('footer.otherProjects')}
+                  <ChevronDown
+                    className={cn('h-3.5 w-3.5 transition-transform duration-200', projectsOpen && 'rotate-180')}
+                    aria-hidden="true"
+                  />
+                </CollapsibleTrigger>
+                <CollapsibleContent className="pt-2">
+                  <ul className="flex flex-col items-center gap-1.5 md:items-end">
+                    {OTHER_PROJECTS.map((project) => (
+                      <li key={project.name}>
+                        <a
+                          href={project.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xs text-secondary-foreground/70 transition-colors duration-300 hover:text-primary"
+                        >
+                          {project.name}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </CollapsibleContent>
+              </Collapsible>
             </div>
           </div>
         </div>
