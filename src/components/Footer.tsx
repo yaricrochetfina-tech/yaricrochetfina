@@ -62,7 +62,7 @@ export const Footer = () => {
             </div>
           </div>
 
-          <div id="contacto" className="md:col-span-2 md:pl-12">
+          <div className="md:col-span-2 md:pl-12">
             <h4 className="font-semibold mb-4 text-lg">{t('footer.support')}</h4>
             <ul className="space-y-3">
               <li>

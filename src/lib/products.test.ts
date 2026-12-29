@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { sortProductsWithShortsFirst } from './products';
+import { isProductId, sortProductsWithShortsFirst } from './products';
 
 const piece = (name: string, youtubeShortUrl?: string) => ({
   name,
@@ -32,5 +32,12 @@ describe('sortProductsWithShortsFirst', () => {
     ]);
 
     expect(sorted.map((product) => product.name)).toEqual(['Real', 'Roto', 'Vacío']);
+  });
+});
+
+describe('isProductId', () => {
+  it('acepta un UUID de producto y rechaza un enlace inválido', () => {
+    expect(isProductId('29357f26-2054-457a-b2ea-c4a84c4541dc')).toBe(true);
+    expect(isProductId('producto-inexistente')).toBe(false);
   });
 });

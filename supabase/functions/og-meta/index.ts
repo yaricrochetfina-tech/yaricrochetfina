@@ -82,7 +82,7 @@ Deno.serve(async (req) => {
     // Prepare meta content
     const title = `${product.name} - Yari Crochet`;
     const description = product.description?.substring(0, 160) || `Pieza única de crochet: ${product.name}. $${product.price} ${CURRENCY}`;
-    const productUrl = `${siteUrl}/colecciones?product=${product.id}`;
+    const productUrl = `${siteUrl}/colecciones/${product.id}`;
 
     // Return meta tags as JSON for the frontend to use
     // Or return HTML for crawlers

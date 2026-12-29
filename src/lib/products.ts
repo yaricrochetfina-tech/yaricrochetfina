@@ -39,6 +39,35 @@ export const fetchProducts = async (): Promise<Product[]> => {
   return (data ?? []).map(mapDbProduct);
 };
 
+const PRODUCT_ID_PATTERN =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+export const isProductId = (id: string): boolean => PRODUCT_ID_PATTERN.test(id);
+
+export const fetchProduct = async (id: string): Promise<Product | null> => {
+  if (!isProductId(id)) return null;
+  const { data, error } = await supabase.from('products').select('*').eq('id', id).maybeSingle();
+  if (error) throw error;
+  return data ? mapDbProduct(data) : null;
+};
+
+export interface ProductTranslationRow {
+  product_id: string;
+  name: string;
+  description: string;
+  materials: string[] | null;
+}
+
+export const fetchProductTranslations = async (language: string): Promise<ProductTranslationRow[]> => {
+  if (language === 'es') return [];
+  const { data, error } = await supabase
+    .from('product_translations')
+    .select('product_id, name, description, materials')
+    .eq('language', language);
+  if (error) throw error;
+  return data ?? [];
+};
+
 type ShortSortable = Pick<Product, 'name' | 'youtubeShortUrl' | 'videoUrl'>;
 
 /** El producto tiene un Short de YouTube usable. */

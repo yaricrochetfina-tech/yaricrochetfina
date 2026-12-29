@@ -4,7 +4,9 @@ import { HeroSection } from '@/components/HeroSection';
 import { VisualBurstSection } from '@/components/VisualBurstSection';
 import { CollectionsExploreSection } from '@/components/CollectionsExploreSection';
 import { AboutSection } from '@/components/AboutSection';
+import { ContactSection } from '@/components/ContactSection';
 import { Footer } from '@/components/Footer';
+import { productPath } from '@/lib/productPaths';
 
 const Index = () => {
   const { hash } = useLocation();
@@ -14,7 +16,7 @@ const Index = () => {
   useEffect(() => {
     const product = searchParams.get('product');
     if (!product) return;
-    navigate(`/colecciones?product=${encodeURIComponent(product)}`, { replace: true });
+    navigate(productPath(product), { replace: true });
   }, [navigate, searchParams]);
 
   useEffect(() => {
@@ -32,6 +34,7 @@ const Index = () => {
       <VisualBurstSection />
       <CollectionsExploreSection />
       <AboutSection />
+      <ContactSection />
       <Footer />
     </main>
   );

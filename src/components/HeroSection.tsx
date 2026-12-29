@@ -1,12 +1,32 @@
+import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { BrandMark } from '@/components/BrandMark';
 
-const HERO_VIDEO_ID = 'FXOMRCV1M4A';
-const HERO_VIDEO_SRC = `https://www.youtube-nocookie.com/embed/${HERO_VIDEO_ID}?autoplay=1&mute=1&controls=0&loop=1&playlist=${HERO_VIDEO_ID}&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0`;
+const HERO_VIDEO_SRC = '/hero-loop.mp4';
+const HERO_POSTER_SRC = '/hero-poster.jpg';
 
 export const HeroSection = () => {
   const { t } = useTranslation();
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const syncPlayback = () => {
+      if (media.matches) {
+        video.pause();
+        return;
+      }
+      void video.play().catch(() => {
+        // El navegador puede bloquear autoplay; el póster sigue visible.
+      });
+    };
+    syncPlayback();
+    media.addEventListener('change', syncPlayback);
+    return () => media.removeEventListener('change', syncPlayback);
+  }, []);
 
   const scrollToCollections = () => {
     document.getElementById('colecciones')?.scrollIntoView({ behavior: 'smooth' });
@@ -15,13 +35,18 @@ export const HeroSection = () => {
   return (
     <section className="relative flex min-h-[100svh] items-center justify-center overflow-hidden text-white">
       <div className="hero-video-wrap" aria-hidden="true">
-        <iframe
-          src={HERO_VIDEO_SRC}
-          title=""
-          allow="autoplay; encrypted-media; picture-in-picture"
-          tabIndex={-1}
+        <video
+          ref={videoRef}
           className="hero-video-frame"
-        />
+          poster={HERO_POSTER_SRC}
+          muted
+          loop
+          playsInline
+          autoPlay
+          preload="metadata"
+        >
+          <source src={HERO_VIDEO_SRC} type="video/mp4" />
+        </video>
       </div>
       <div className="absolute inset-0 bg-black/35" aria-hidden="true" />
 

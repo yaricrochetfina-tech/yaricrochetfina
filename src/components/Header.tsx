@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ShoppingCart, Menu, X, User, LogOut } from 'lucide-react';
+import { ShoppingCart, Menu, X, User, LogOut, Search } from 'lucide-react';
 import { toast } from 'sonner';
 import { useCart } from '@/hooks/useCart';
 import { useAuth } from '@/contexts/AuthContext';
@@ -10,6 +10,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { LanguageSelector } from '@/components/LanguageSelector';
 import { BrandMark } from '@/components/BrandMark';
+import { ProductSearchField } from '@/components/ProductSearchField';
 
 const NAV_ITEMS = [
   { type: 'route', to: '/colecciones', labelKey: 'header.products' },
@@ -19,6 +20,7 @@ const NAV_ITEMS = [
 
 export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const { t } = useTranslation();
   const location = useLocation();
   const { user } = useAuth();
@@ -87,6 +89,18 @@ export const Header = () => {
           </nav>
 
           <div className="flex items-center space-x-1 sm:space-x-2">
+            <Button
+              variant="ghost"
+              size="sm"
+              className="p-2"
+              onClick={() => setIsSearchOpen((open) => !open)}
+              aria-expanded={isSearchOpen}
+              aria-controls="header-search"
+              aria-label={t('header.search')}
+              title={t('header.search')}
+            >
+              <Search className="h-5 w-5" />
+            </Button>
             <LanguageSelector />
 
             {user ? (
@@ -140,6 +154,19 @@ export const Header = () => {
           </div>
         </div>
 
+        {isSearchOpen && (
+          <div id="header-search" className="mt-3 border-t border-border pt-3">
+            <ProductSearchField
+              id="header-product-search"
+              autoFocus
+              onSubmitted={() => {
+                setIsSearchOpen(false);
+                setIsMenuOpen(false);
+              }}
+            />
+          </div>
+        )}
+
         {isMenuOpen && (
           <nav
             id="mobile-navigation"
@@ -147,6 +174,10 @@ export const Header = () => {
             aria-label={t('header.mainNav')}
           >
             <div className="flex flex-col space-y-4">
+              <ProductSearchField
+                id="mobile-product-search"
+                onSubmitted={() => setIsMenuOpen(false)}
+              />
               {NAV_ITEMS.map((item) =>
                 item.type === 'route' ? (
                   <Link

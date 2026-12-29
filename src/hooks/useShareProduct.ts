@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { getSiteUrl } from '@/lib/store';
+import { productPath } from '@/lib/productPaths';
 
 /** Comparte un producto con la API nativa del móvil o, si no existe, copia el enlace. */
 export const useShareProduct = (productId: string, title: string, text: string) => {
@@ -12,7 +13,7 @@ export const useShareProduct = (productId: string, title: string, text: string) 
   useEffect(() => () => clearTimeout(timeoutRef.current), []);
 
   const share = useCallback(async () => {
-    const url = `${getSiteUrl()}/colecciones?product=${encodeURIComponent(productId)}`;
+    const url = `${getSiteUrl()}${productPath(productId)}`;
     const shareData = { title, text, url };
 
     if (navigator.share && navigator.canShare?.(shareData)) {
