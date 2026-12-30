@@ -3,7 +3,6 @@ import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { HeroSection } from '@/components/HeroSection';
 import { VisualBurstSection } from '@/components/VisualBurstSection';
 import { CollectionsExploreSection } from '@/components/CollectionsExploreSection';
-import { AboutSection } from '@/components/AboutSection';
 import { ContactSection } from '@/components/ContactSection';
 import { Footer } from '@/components/Footer';
 import { productPath } from '@/lib/productPaths';
@@ -22,18 +21,21 @@ const Index = () => {
   useEffect(() => {
     if (!hash) return;
     const id = decodeURIComponent(hash.slice(1));
+    if (id === 'sobre-yaritza') {
+      navigate('/acerca', { replace: true });
+      return;
+    }
     const timer = setTimeout(() => {
       document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
     }, 50);
     return () => clearTimeout(timer);
-  }, [hash]);
+  }, [hash, navigate]);
 
   return (
     <main>
       <HeroSection />
       <VisualBurstSection />
       <CollectionsExploreSection />
-      <AboutSection />
       <ContactSection />
       <Footer />
     </main>

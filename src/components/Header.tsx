@@ -14,7 +14,7 @@ import { ProductSearchField } from '@/components/ProductSearchField';
 
 const NAV_ITEMS = [
   { type: 'route', to: '/colecciones', labelKey: 'header.products' },
-  { type: 'section', id: 'sobre-yaritza', labelKey: 'header.about' },
+  { type: 'route', to: '/acerca', labelKey: 'header.about' },
   { type: 'section', id: 'contacto', labelKey: 'header.contact' },
 ] as const;
 
@@ -71,7 +71,10 @@ export const Header = () => {
                 <Link
                   key={item.to}
                   to={item.to}
-                  className="text-foreground hover:text-primary transition-colors duration-300"
+                  aria-current={location.pathname === item.to ? 'page' : undefined}
+                  className={`transition-colors duration-300 hover:text-primary ${
+                    location.pathname === item.to ? 'text-primary' : 'text-foreground'
+                  }`}
                 >
                   {t(item.labelKey)}
                 </Link>
@@ -184,7 +187,10 @@ export const Header = () => {
                     key={item.to}
                     to={item.to}
                     onClick={() => setIsMenuOpen(false)}
-                    className="text-left text-foreground hover:text-primary transition-colors duration-300 py-1"
+                    aria-current={location.pathname === item.to ? 'page' : undefined}
+                    className={`py-1 text-left transition-colors duration-300 hover:text-primary ${
+                      location.pathname === item.to ? 'text-primary' : 'text-foreground'
+                    }`}
                   >
                     {t(item.labelKey)}
                   </Link>

@@ -27,13 +27,13 @@ export const CollectionsExploreSection = () => {
   };
 
   return (
-    <section id="colecciones" className="bg-background py-16 md:py-20">
+    <section id="colecciones" className="bg-background py-12 md:py-16">
       <div className="container mx-auto px-4">
-        <div className="mb-10 text-center animate-fade-in-up">
-          <h2 className="text-section-title">{t('products.title')}</h2>
-        </div>
-
-        <div className="flex flex-wrap justify-center gap-3" role="group" aria-label={t('products.title')}>
+        <div
+          className="flex flex-wrap justify-center gap-3"
+          role="group"
+          aria-label={t('products.allCategories')}
+        >
           <button type="button" onClick={() => goToCollections()} className="filter-chip active">
             {t('products.allCategories')}
           </button>

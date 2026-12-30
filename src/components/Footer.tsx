@@ -31,10 +31,10 @@ export const Footer = () => {
 
   return (
     <footer className="bg-secondary text-secondary-foreground">
-      <div className="container mx-auto px-4 py-16">
-        <div className="grid md:grid-cols-4 gap-8">
-          <div className="md:col-span-2">
-            <div className="flex items-center space-x-3 mb-6">
+      <div className="container mx-auto px-4 py-12 md:py-14">
+        <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
+          <div className="flex flex-col items-center text-center md:items-start md:text-left">
+            <div className="mb-5 flex items-center gap-3">
               <BrandMark alt="" className="h-12 w-12" />
               <div>
                 <h3 className="font-playfair text-2xl font-bold">{t('header.brandName')}</h3>
@@ -42,11 +42,7 @@ export const Footer = () => {
               </div>
             </div>
 
-            <p className="text-secondary-foreground/80 leading-relaxed mb-6 max-w-md">
-              {t('footer.description')}
-            </p>
-
-            <div className="flex space-x-4">
+            <div className="flex items-center justify-center gap-3 md:justify-start">
               {SOCIAL_LINKS.map((social) => (
                 <a
                   key={social.key}
@@ -54,7 +50,7 @@ export const Footer = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={t('footer.followOn', { network: t(`footer.social.${social.key}`) })}
-                  className="w-10 h-10 bg-secondary-foreground/10 rounded-full flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-all duration-300"
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-secondary-foreground/10 transition-all duration-300 hover:bg-primary hover:text-primary-foreground"
                 >
                   {social.icon}
                 </a>
@@ -62,13 +58,12 @@ export const Footer = () => {
             </div>
           </div>
 
-          <div className="md:col-span-2 md:pl-12">
-            <h4 className="font-semibold mb-4 text-lg">{t('footer.support')}</h4>
-            <ul className="space-y-3">
+          <nav aria-label={t('footer.support')} className="md:pt-1">
+            <ul className="flex flex-col items-center gap-3 text-center md:items-end md:text-right">
               <li>
                 <Link
                   to="/envios"
-                  className="text-secondary-foreground/80 hover:text-primary transition-colors duration-300"
+                  className="text-secondary-foreground/80 transition-colors duration-300 hover:text-primary"
                 >
                   {t('footer.shippingPolicy')}
                 </Link>
@@ -76,7 +71,7 @@ export const Footer = () => {
               <li>
                 <Link
                   to="/terminos"
-                  className="text-secondary-foreground/80 hover:text-primary transition-colors duration-300"
+                  className="text-secondary-foreground/80 transition-colors duration-300 hover:text-primary"
                 >
                   {t('footer.terms')}
                 </Link>
@@ -85,7 +80,7 @@ export const Footer = () => {
                 <button
                   type="button"
                   onClick={() => goToSection('contacto')}
-                  className="text-secondary-foreground/80 hover:text-primary transition-colors duration-300"
+                  className="text-secondary-foreground/80 transition-colors duration-300 hover:text-primary"
                 >
                   {t('footer.contactUs')}
                 </button>
@@ -93,41 +88,37 @@ export const Footer = () => {
               <li>
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
-                  className="text-secondary-foreground/80 hover:text-primary transition-colors duration-300 break-all"
+                  className="break-all text-secondary-foreground/80 transition-colors duration-300 hover:text-primary"
                 >
                   {CONTACT_EMAIL}
                 </a>
               </li>
             </ul>
-          </div>
+          </nav>
         </div>
 
-        <div className="yarn-divider my-12"></div>
+        <div className="yarn-divider my-10"></div>
 
-        <div className="grid md:grid-cols-3 gap-6 mb-12">
+        <div className="grid gap-8 sm:grid-cols-2">
           <div className="text-center">
-            <div className="text-3xl mb-3" aria-hidden="true">🧶</div>
-            <h4 className="font-semibold mb-2">{t('footer.handmade')}</h4>
-            <p className="text-sm text-secondary-foreground/70">{t('footer.handmadeDescription')}</p>
+            <div className="mb-3 text-3xl" aria-hidden="true">
+              🧶
+            </div>
+            <h4 className="font-semibold">{t('footer.handmade')}</h4>
           </div>
 
           <div className="text-center">
-            <div className="text-3xl mb-3" aria-hidden="true">🌱</div>
-            <h4 className="font-semibold mb-2">{t('footer.natural')}</h4>
-            <p className="text-sm text-secondary-foreground/70">{t('footer.naturalDescription')}</p>
-          </div>
-
-          <div className="text-center">
-            <div className="text-3xl mb-3" aria-hidden="true">💖</div>
-            <h4 className="font-semibold mb-2">{t('footer.satisfaction')}</h4>
-            <p className="text-sm text-secondary-foreground/70">{t('footer.satisfactionDescription')}</p>
+            <div className="mb-3 text-3xl" aria-hidden="true">
+              💖
+            </div>
+            <h4 className="font-semibold">{t('footer.satisfaction')}</h4>
           </div>
         </div>
       </div>
 
       <div className="border-t border-secondary-foreground/20 py-6">
         <div className="container mx-auto px-4">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-center">
+          <div className="flex flex-col items-center justify-between gap-4 text-center md:flex-row">
             <div className="text-sm text-secondary-foreground/70">
               © {new Date().getFullYear()} {t('header.brandName')}. {t('footer.rights')}
             </div>

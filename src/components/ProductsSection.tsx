@@ -97,17 +97,17 @@ export const ProductsSection = () => {
   };
 
   return (
-    <section id="colecciones" className="py-20 bg-background">
+    <section id="colecciones" className="bg-background pb-20 pt-8 md:pt-10">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-10 animate-fade-in-up">
-          <h2 className="text-section-title">{t('products.title')}</h2>
-        </div>
-
         <div className="mx-auto mb-8 max-w-xl">
           <ProductSearchField id="collections-search" live />
         </div>
 
-        <div className="flex flex-wrap justify-center gap-3 mb-12" role="group" aria-label={t('products.title')}>
+        <div
+          className="mb-12 flex flex-wrap justify-center gap-3"
+          role="group"
+          aria-label={t('products.allCategories')}
+        >
           <button
             type="button"
             onClick={() => selectCategory('all')}
