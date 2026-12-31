@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown, Facebook, Instagram } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { useSectionNavigation } from '@/hooks/useSectionNavigation';
 import { CONTACT_EMAIL } from '@/lib/store';
 import { BrandMark } from '@/components/BrandMark';
 import {
@@ -26,7 +25,6 @@ const OTHER_PROJECTS = [
 
 export const Footer = () => {
   const { t } = useTranslation();
-  const goToSection = useSectionNavigation();
   const [projectsOpen, setProjectsOpen] = useState(false);
 
   return (
@@ -77,13 +75,12 @@ export const Footer = () => {
                 </Link>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => goToSection('contacto')}
+                <Link
+                  to="/contacto"
                   className="text-secondary-foreground/80 transition-colors duration-300 hover:text-primary"
                 >
                   {t('footer.contactUs')}
-                </button>
+                </Link>
               </li>
               <li>
                 <a

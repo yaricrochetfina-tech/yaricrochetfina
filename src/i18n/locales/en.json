@@ -573,7 +573,7 @@
     "insuranceTitle": "Insurance and tracking",
     "insurance": "All shipments include insurance and a tracking number. Each piece is carefully packed to protect it in transit.",
     "otherTitle": "Your country is not listed?",
-    "other": "Write to us from the contact section and we will find the best shipping option for you.",
+    "other": "Write to us from the contact page and we will find the best shipping option for you.",
     "backToStore": "Back to the store"
   },
   "terms": {
@@ -601,7 +601,7 @@
         "body": "Your personal and payment data are processed securely through encrypted payment gateways (Stripe). We do not store sensitive credit or debit card information on our servers."
       }
     },
-    "contact": "Questions? Write to us at {{email}} or through the contact section.",
+    "contact": "Questions? Write to us at {{email}} or through the contact page.",
     "shippingLink": "See also our shipping policy and rates.",
     "back": "Back to the store"
   }

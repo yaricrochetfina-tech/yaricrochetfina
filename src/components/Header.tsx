@@ -5,7 +5,6 @@ import { ShoppingCart, Menu, X, User, LogOut, Search } from 'lucide-react';
 import { toast } from 'sonner';
 import { useCart } from '@/hooks/useCart';
 import { useAuth } from '@/contexts/AuthContext';
-import { useSectionNavigation } from '@/hooks/useSectionNavigation';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { LanguageSelector } from '@/components/LanguageSelector';
@@ -13,9 +12,9 @@ import { BrandMark } from '@/components/BrandMark';
 import { ProductSearchField } from '@/components/ProductSearchField';
 
 const NAV_ITEMS = [
-  { type: 'route', to: '/colecciones', labelKey: 'header.products' },
-  { type: 'route', to: '/acerca', labelKey: 'header.about' },
-  { type: 'section', id: 'contacto', labelKey: 'header.contact' },
+  { to: '/colecciones', labelKey: 'header.products' },
+  { to: '/acerca', labelKey: 'header.about' },
+  { to: '/contacto', labelKey: 'header.contact' },
 ] as const;
 
 export const Header = () => {
@@ -26,13 +25,6 @@ export const Header = () => {
   const { user } = useAuth();
   const openCart = useCart((state) => state.openCart);
   const itemCount = useCart((state) => state.items.reduce((total, item) => total + item.quantity, 0));
-  const goToSection = useSectionNavigation();
-
-  const handleNavigate = (sectionId: string) => {
-    goToSection(sectionId);
-    setIsMenuOpen(false);
-  };
-
   const handleLogoClick = () => {
     setIsMenuOpen(false);
     if (location.pathname === '/') {
@@ -66,29 +58,18 @@ export const Header = () => {
           </Link>
 
           <nav className="hidden md:flex items-center space-x-8" aria-label={t('header.mainNav')}>
-            {NAV_ITEMS.map((item) =>
-              item.type === 'route' ? (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  aria-current={location.pathname === item.to ? 'page' : undefined}
-                  className={`transition-colors duration-300 hover:text-primary ${
-                    location.pathname === item.to ? 'text-primary' : 'text-foreground'
-                  }`}
-                >
-                  {t(item.labelKey)}
-                </Link>
-              ) : (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => handleNavigate(item.id)}
-                  className="text-foreground hover:text-primary transition-colors duration-300"
-                >
-                  {t(item.labelKey)}
-                </button>
-              )
-            )}
+            {NAV_ITEMS.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                aria-current={location.pathname === item.to ? 'page' : undefined}
+                className={`transition-colors duration-300 hover:text-primary ${
+                  location.pathname === item.to ? 'text-primary' : 'text-foreground'
+                }`}
+              >
+                {t(item.labelKey)}
+              </Link>
+            ))}
           </nav>
 
           <div className="flex items-center space-x-1 sm:space-x-2">
@@ -181,30 +162,19 @@ export const Header = () => {
                 id="mobile-product-search"
                 onSubmitted={() => setIsMenuOpen(false)}
               />
-              {NAV_ITEMS.map((item) =>
-                item.type === 'route' ? (
-                  <Link
-                    key={item.to}
-                    to={item.to}
-                    onClick={() => setIsMenuOpen(false)}
-                    aria-current={location.pathname === item.to ? 'page' : undefined}
-                    className={`py-1 text-left transition-colors duration-300 hover:text-primary ${
-                      location.pathname === item.to ? 'text-primary' : 'text-foreground'
-                    }`}
-                  >
-                    {t(item.labelKey)}
-                  </Link>
-                ) : (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => handleNavigate(item.id)}
-                    className="text-left text-foreground hover:text-primary transition-colors duration-300 py-1"
-                  >
-                    {t(item.labelKey)}
-                  </button>
-                )
-              )}
+              {NAV_ITEMS.map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  onClick={() => setIsMenuOpen(false)}
+                  aria-current={location.pathname === item.to ? 'page' : undefined}
+                  className={`py-1 text-left transition-colors duration-300 hover:text-primary ${
+                    location.pathname === item.to ? 'text-primary' : 'text-foreground'
+                  }`}
+                >
+                  {t(item.labelKey)}
+                </Link>
+              ))}
             </div>
           </nav>
         )}

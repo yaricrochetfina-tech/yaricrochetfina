@@ -3,7 +3,6 @@ import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { HeroSection } from '@/components/HeroSection';
 import { VisualBurstSection } from '@/components/VisualBurstSection';
 import { CollectionsExploreSection } from '@/components/CollectionsExploreSection';
-import { ContactSection } from '@/components/ContactSection';
 import { Footer } from '@/components/Footer';
 import { productPath } from '@/lib/productPaths';
 
@@ -25,6 +24,10 @@ const Index = () => {
       navigate('/acerca', { replace: true });
       return;
     }
+    if (id === 'contacto') {
+      navigate('/contacto', { replace: true });
+      return;
+    }
     const timer = setTimeout(() => {
       document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
     }, 50);
@@ -36,7 +39,6 @@ const Index = () => {
       <HeroSection />
       <VisualBurstSection />
       <CollectionsExploreSection />
-      <ContactSection />
       <Footer />
     </main>
   );

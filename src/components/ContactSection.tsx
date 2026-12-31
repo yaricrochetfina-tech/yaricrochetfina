@@ -67,11 +67,11 @@ export const ContactSection = () => {
   };
 
   return (
-    <section id="contacto" className="py-20 bg-background">
+    <section id="contacto" className="bg-background py-12 md:py-16">
       <div className="container mx-auto px-4">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16 animate-fade-in-up">
-            <h2 className="text-section-title">{t('contact.heading')}</h2>
+            <h1 className="text-section-title">{t('contact.heading')}</h1>
             <p className="text-warm text-lg max-w-3xl mx-auto">{t('contact.intro')}</p>
           </div>
 

@@ -573,7 +573,7 @@
     "insuranceTitle": "Seguro y seguimiento",
     "insurance": "Todos los envíos incluyen seguro y número de seguimiento. Cada pieza se empaca con cuidado para protegerla durante el trayecto.",
     "otherTitle": "¿Tu país no aparece?",
-    "other": "Escríbenos desde la sección de contacto y buscaremos la mejor opción de envío para ti.",
+    "other": "Escríbenos desde la página de contacto y buscaremos la mejor opción de envío para ti.",
     "backToStore": "Volver a la tienda"
   },
   "terms": {
@@ -601,7 +601,7 @@
         "body": "Tus datos personales y de pago son procesados de forma segura a través de pasarelas cifradas (Stripe). No almacenamos información sensible de tarjetas de crédito o débito en nuestros servidores."
       }
     },
-    "contact": "¿Tienes dudas? Escríbenos a {{email}} o desde la sección de contacto.",
+    "contact": "¿Tienes dudas? Escríbenos a {{email}} o desde la página de contacto.",
     "shippingLink": "Consulta también nuestra política de envíos y tarifas.",
     "back": "Volver a la tienda"
   }

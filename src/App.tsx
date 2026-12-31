@@ -13,6 +13,7 @@ const Terms = lazy(() => import("./pages/Terms"));
 const Collections = lazy(() => import("./pages/Collections"));
 const ProductPage = lazy(() => import("./pages/Product"));
 const About = lazy(() => import("./pages/About"));
+const Contact = lazy(() => import("./pages/Contact"));
 import { Header } from "@/components/Header";
 import { ShoppingCart } from "@/components/ShoppingCart";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
@@ -53,6 +54,7 @@ const App = () => (
               <Route path="/colecciones" element={<Collections />} />
               <Route path="/colecciones/:productId" element={<ProductPage />} />
               <Route path="/acerca" element={<About />} />
+              <Route path="/contacto" element={<Contact />} />
               <Route path="/auth" element={<Auth />} />
               <Route path="/envios" element={<ShippingPolicy />} />
               <Route path="/terminos" element={<Terms />} />
